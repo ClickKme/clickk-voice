@@ -6,6 +6,9 @@ on:
     paths: ["mac/**", "windows/app/clickk_voice.py", "tests/**", ".github/workflows/mac.yml"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15   # Apple Silicon
@@ -57,3 +60,18 @@ jobs:
         with:
           name: selftest-results
           path: selftest-out
+
+      - name: Publish the build to the 'builds' branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VER: ${{ steps.pkg.outputs.version }}
+        run: |
+          mkdir out
+          cp "dist/ClickK-Voice-Mac-v$VER.zip" out/
+          cp -R selftest-out out/selftest
+          cd out
+          git init -q
+          git checkout -q -b builds
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Mac build v$VER"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" builds
