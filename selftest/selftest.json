@@ -1,0 +1,84 @@
+{
+  "imports": {
+    "ok": true,
+    "value": [
+      "AppKit",
+      "Quartz",
+      "rumps",
+      "sounddevice",
+      "keyring",
+      "PIL",
+      "AVFoundation"
+    ]
+  },
+  "hidservices": {
+    "ok": true,
+    "value": true
+  },
+  "keymap": {
+    "ok": true,
+    "value": true
+  },
+  "modifier_bits": {
+    "ok": true,
+    "value": true
+  },
+  "portaudio": {
+    "ok": true,
+    "value": 2
+  },
+  "fn_setting": {
+    "ok": true,
+    "value": 2
+  },
+  "keychain": {
+    "ok": true,
+    "value": "roundtrip ok"
+  },
+  "app_init": {
+    "ok": true,
+    "value": {
+      "hotkey": "fn",
+      "paste_last": "ctrl+alt+v",
+      "data": "/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/clickk-selftest-j0y_nyq1"
+    }
+  },
+  "pipeline": {
+    "ok": true,
+    "value": "Hey team, the site is live. "
+  },
+  "ui": {
+    "ok": true,
+    "value": [
+      "/Users/runner/work/clickk-voice/clickk-voice/selftest-out/overlay-listen.png",
+      "/Users/runner/work/clickk-voice/clickk-voice/selftest-out/overlay-locked.png",
+      "/Users/runner/work/clickk-voice/clickk-voice/selftest-out/overlay-busy.png",
+      "/Users/runner/work/clickk-voice/clickk-voice/selftest-out/overlay-ok.png",
+      "/Users/runner/work/clickk-voice/clickk-voice/selftest-out/overlay-error.png"
+    ]
+  },
+  "event_tap_without_permission": {
+    "ok": true,
+    "value": true
+  },
+  "bundle": {
+    "ok": true,
+    "value": {
+      "path": "/Users/runner/work/clickk-voice/clickk-voice/dist/ClickK Voice.app",
+      "frozen": true
+    }
+  },
+  "summary": {
+    "ok": true,
+    "critical": [
+      "imports",
+      "keymap",
+      "modifier_bits",
+      "app_init",
+      "pipeline",
+      "ui",
+      "portaudio"
+    ],
+    "version": "1.0.0"
+  }
+}
